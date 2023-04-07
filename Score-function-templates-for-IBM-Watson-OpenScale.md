@@ -16,18 +16,6 @@ IBM Watson OpenScale users need to pass these custom score functions as an input
         - Each element should be a probability vector with values between 0 and 1. e.g. `[[0.50,0.20,0.15,0.15] , [0.60,0.10,0.05,20.5], .......]`
         - The shape of this array should be the length of the `training_data_frame` x the number of unique classes in label column.
 
-### Contents
-- [WML Model Engine](#wml-model-engine)
-   * [Local mode](#local-mode)
-   * [Online Scoring](#online-scoring)
-- [Azure Model Engine](#azure-model-engine)
-   * [Azure Studio](#azure-studio)
-   * [Azure ML Service](#azure-ml-service)
-- [AWS SageMaker Model Engine](#aws-sagemaker-model-engine)
-- [SPSS Model Engine](#spss-model-engine)
-- [Custom Model Engine](#custom-model-engine)
-
-
 
 ## WML Model Engine:
 This section provides the score function templates for model deployed in WML. There are 2 formats specified (local model , online model) and user is free to choose any of the formats . 
