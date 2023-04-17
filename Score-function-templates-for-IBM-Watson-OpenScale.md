@@ -1,4 +1,4 @@
-# Score function templates 
+## Score function templates 
 
 IBM Watson OpenScale users need to pass these custom score functions as an input while generating common configuration package for a subscription via the notebook. This page has some templates of score functions that can be used for reference. 
 
