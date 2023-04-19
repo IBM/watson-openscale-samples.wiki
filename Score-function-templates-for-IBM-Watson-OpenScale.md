@@ -599,8 +599,8 @@ def score(training_data_frame):
         start_time = time.time()
 
         response = runtime.invoke_endpoint(EndpointName=endpoint_name, ContentType="text/csv", Body=payload_data)
-        if not response.ok:
-            raise Exception(str(response.content))
+        if not(("ResponseMetadata" in response) and ("HTTPStatusCode" in response["ResponseMetadata"]) and (response["ResponseMetadata"]["HTTPStatusCode"] == 200)):
+            raise Exception(str(response))
 
         response_time = int((time.time() - start_time)*1000)
         results_decoded = json.loads(response["Body"].read().decode())
@@ -663,8 +663,8 @@ def score(training_data_frame):
         start_time = time.time()
 
         response = runtime.invoke_endpoint(EndpointName=endpoint_name, ContentType="text/csv", Body=payload_data)
-        if not response.ok:
-            raise Exception(str(response.content))
+        if not(("ResponseMetadata" in response) and ("HTTPStatusCode" in response["ResponseMetadata"]) and (response["ResponseMetadata"]["HTTPStatusCode"] == 200)):
+            raise Exception(str(response))
 
         response_time = int((time.time() - start_time)*1000)
         results_decoded = json.loads(response["Body"].read().decode())
@@ -724,8 +724,8 @@ def score(training_data_frame):
         start_time = time.time()
 
         response = runtime.invoke_endpoint(EndpointName=endpoint_name, ContentType="text/csv", Body=payload_data)
-        if not response.ok:
-            raise Exception(str(response.content))
+        if not(("ResponseMetadata" in response) and ("HTTPStatusCode" in response["ResponseMetadata"]) and (response["ResponseMetadata"]["HTTPStatusCode"] == 200)):
+            raise Exception(str(response))
 
         response_time = int((time.time() - start_time)*1000)
         results_decoded = json.loads(response["Body"].read().decode())
