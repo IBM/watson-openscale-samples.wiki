@@ -4,7 +4,7 @@ We are providing some snippets to extract feature importances from some popular 
 
 ## scikit-learn
 
-## Classification
+### Classification
 
 ```python
 import json
