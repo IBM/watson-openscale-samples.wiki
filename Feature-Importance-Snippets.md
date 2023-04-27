@@ -44,53 +44,6 @@ with open("feature_importance.json", "w") as fp:
     json.dump(feature_importance, fp, indent=4)
 ```
 
-### Pipelines
-
-```python
-import json
-
-import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.datasets import make_hastie_10_2
-from sklearn.discriminant_analysis import StandardScaler
-from sklearn.ensemble import GradientBoostingClassifier
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
-
-X, y = make_hastie_10_2(n_samples=1000, random_state=0)
-X = pd.DataFrame(X, columns=[f"Feature {i}" for i in range(X.shape[1])])
-
-feature_columns = list(X.columns)
-categorical_columns = list(
-    X[feature_columns].select_dtypes(include=["object", "bool"]))
-numerical_columns = [
-    col for col in feature_columns if col not in categorical_columns]
-
-X_train, X_test = X[:800], X[800:]
-y_train, y_test = y[:800], y[800:]
-
-numeric_transformer = Pipeline(steps=[("scaler", StandardScaler())])
-
-categorical_transformer = Pipeline(
-    steps=[("one_hot", OneHotEncoder(handle_unknown="ignore"))])
-
-preprocessor = ColumnTransformer(transformers=[
-    ("num", numeric_transformer, numerical_columns),
-    ("cat", categorical_transformer, categorical_columns)])
-
-pipeline = Pipeline(steps=[("preprocessor", preprocessor),
-                           ("classifier", GradientBoostingClassifier(random_state=0))])
-
-pipeline.fit(X_train, y_train)
-
-
-with open("feature_importance.json", "w") as fp:
-    clf = pipeline["classifier"]
-    feature_importance = dict(
-        zip(pipeline.feature_names_in_, clf.feature_importances_))
-    json.dump(feature_importance, fp, indent=4)
-```
-
 ### Permutation Importance
 
 ```python
@@ -109,10 +62,61 @@ y_train, y_test = y[:800], y[800:]
 clf = LogisticRegression(random_state=0).fit(X_train, y_train)
 
 with open("feature_importance.json", "w") as fp:
-    result = permutation_importance(clf, X_test, y_test)
+    result = permutation_importance(clf, X_test, y_test, random_state=0)
     result = np.mean(np.abs(result.importances), axis=1)
     feature_importance = dict(zip(clf.feature_names_in_, result))
     json.dump(feature_importance, fp, indent=4)
+```
+
+### Pipelines
+
+```python
+import json
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.discriminant_analysis import StandardScaler
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.inspection import permutation_importance
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+df = pd.read_csv("https://raw.githubusercontent.com/IBM/watson-openscale-samples/main/Cloud%20Pak%20for%20Data/WML/assets/data/credit_risk/credit_risk_training.csv")
+
+label_column = "Risk"
+feature_columns = list(df.columns)
+feature_columns.remove(label_column)
+categorical_columns = list(
+    df[feature_columns].select_dtypes(include=["object", "bool"]))
+numerical_columns = [
+    col for col in feature_columns if col not in categorical_columns]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    df[feature_columns], df[label_column], test_size=0.33, random_state=0)
+
+
+numeric_transformer = Pipeline(steps=[("scaler", StandardScaler())])
+
+categorical_transformer = Pipeline(
+    steps=[("one_hot", OneHotEncoder(handle_unknown="ignore"))])
+
+preprocessor = ColumnTransformer(transformers=[
+    ("num", numeric_transformer, numerical_columns),
+    ("cat", categorical_transformer, categorical_columns)])
+
+pipeline = Pipeline(steps=[("preprocessor", preprocessor),
+                           ("classifier", GradientBoostingClassifier(random_state=0))])
+
+pipeline.fit(X_train, y_train)
+
+with open("feature_importance.json", "w") as fp:
+    result = permutation_importance(pipeline, X_test, y_test, n_jobs=-1, random_state=0)
+    result = np.mean(np.abs(result.importances), axis=1)
+    feature_importance = dict(zip(pipeline.feature_names_in_, result))
+    json.dump(feature_importance, fp, indent=4)
+
 ```
 
 ## Spark
