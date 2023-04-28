@@ -45,6 +45,7 @@ with open("feature_importance.json", "w") as fp:
 ```
 
 ### Permutation Importance
+1. We use mean absolute values of the importances provided by `permutation_importance` method. The in-built mean values may contain negative values too.
 
 ```python
 import json
@@ -63,12 +64,13 @@ clf = LogisticRegression(random_state=0).fit(X_train, y_train)
 
 with open("feature_importance.json", "w") as fp:
     result = permutation_importance(clf, X_test, y_test, random_state=0)
-    result = np.mean(np.abs(result.importances), axis=1)
+    result = np.mean(np.abs(result.importances), axis=1) # Take mean of absolute values, to avoid any negative values
     feature_importance = dict(zip(clf.feature_names_in_, result))
     json.dump(feature_importance, fp, indent=4)
 ```
 
 ### Pipelines
+
 
 ```python
 import json
@@ -113,7 +115,7 @@ pipeline.fit(X_train, y_train)
 
 with open("feature_importance.json", "w") as fp:
     result = permutation_importance(pipeline, X_test, y_test, n_jobs=-1, random_state=0)
-    result = np.mean(np.abs(result.importances), axis=1)
+    result = np.mean(np.abs(result.importances), axis=1) # Take mean of absolute values, to avoid any negative values
     feature_importance = dict(zip(pipeline.feature_names_in_, result))
     json.dump(feature_importance, fp, indent=4)
 
