@@ -442,7 +442,7 @@ def get_prediction_probability_using_scoring_response(
     score_prob_list = []
 
     for value in results.get("Values"):
-        score_label_list.append(str(value[predict_col_index]))
+        score_label_list.append(value[predict_col_index])
 
         #Construct prob
         score_prob_values = [float(value[index]) for index in range(len(value)) \
@@ -539,7 +539,7 @@ def get_prediction_probability_using_scoring_response(
     score_prob_list = []
 
     for value in results:
-        score_label_list.append(str(value[prediction_column]))
+        score_label_list.append(value[prediction_column])
 
         #Construct prob
         score_prob_values = [float(prob) for key,prob in value.items() \
@@ -652,7 +652,7 @@ def score(training_data_frame):
         # Compute for all values
         score_label_list = []
         for value in results.get("Values"):
-            score_label_list.append(str(value[predict_col_index]))
+            score_label_list.append(value[predict_col_index])
 
         import numpy as np
         # Construct predicted_label bucket
@@ -718,7 +718,7 @@ def score(training_data_frame):
         score_label_list = []
         score_prob_list = []
         for value in output:
-            score_label_list.append(str(value[prediction_column_name]))
+            score_label_list.append(value[prediction_column_name])
             score_prob_list.append(value[probability_column_name])
 
         return np.array(score_prob_list), np.array(score_label_list)
@@ -775,7 +775,7 @@ def score(training_data_frame):
         # Compute for all values
         score_label_list = []
         for value in output:
-            score_label_list.append(str(value[prediction_column_name]))
+            score_label_list.append(value[prediction_column_name])
 
         return np.array(score_label_list)
     except Exception as ex:
