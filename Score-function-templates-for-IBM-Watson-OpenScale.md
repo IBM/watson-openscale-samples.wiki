@@ -1142,6 +1142,11 @@ def score(training_data_frame):
 
         import numpy as np
         prediction_vector = np.array(prediction_vector)
+        
+        import warnings
+        if np.issubdtype(prediction_vector.dtype, np.str_):
+            warnings.warn("The predictions for the regression problem are strings. Converting them to floats.")
+            prediction_vector = prediction_vector.astype(float)
 
         return prediction_vector
     except Exception as ex:
