@@ -1156,7 +1156,8 @@ def score(training_data_frame):
 ## Custom Model Engine
 This section provides the score function template for model deployed in a custom engine. The online scoring end point of custom engine will be used for scoring. **Please be aware that a cost will be incurred for scoring using this method.**
 
-####
+#### Classification Problems
+
 ```python
 def score(training_data_frame):
     CUSTOM_ENGINE_CREDENTIALS = {
@@ -1215,3 +1216,66 @@ def score(training_data_frame):
     except Exception as ex:
         raise Exception("Scoring failed. {}".format(str(ex)))
 ```
+
+#### Regression Problems
+
+```python
+def score(training_data_frame):
+    CUSTOM_ENGINE_CREDENTIALS = {
+        "url": <EDIT THIS>,
+        "username": <EDIT THIS>,
+        "password": <EDIT THIS>
+    }
+    # To be filled by the user - model scoring url
+    scoring_url = <EDIT THIS>
+
+    # The data type of the label column and prediction column should be same .
+    # User needs to make sure that label column and prediction column array 
+    # should have the same unique class labels
+    prediction_column_name = <EDIT THIS>
+
+    try:
+        feature_columns = list(training_data_frame.columns)
+        training_data_rows = training_data_frame[feature_columns].values.tolist()
+
+        payload_scoring = {
+            "fields": feature_columns,
+            "values": [x for x in training_data_rows]
+        }
+
+        # Retain username and password for custom
+        username = CUSTOM_ENGINE_CREDENTIALS.get("username")
+        password =  CUSTOM_ENGINE_CREDENTIALS.get("password")
+
+        import requests
+        import time
+
+        start_time = time.time()
+        response = requests.post(scoring_url, json=payload_scoring, auth=(username, password))
+        if not response.ok:
+            raise Exception(str(response.content))
+
+        response_time = int((time.time() - start_time)*1000)
+        print(response_time)
+
+        # Convert response to dict
+        import json
+        score_predictions = json.loads(response.text)
+
+        predict_col_index = list(score_predictions.get("fields")).index(prediction_column_name)
+
+        if predict_col_index < 0:
+            raise Exception("Missing prediction/probability column in the scoring response")
+
+        import numpy as np
+        prediction_vector = np.array([value[predict_col_index] for value in score_predictions.get("values")])
+
+        import warnings
+        if np.issubdtype(prediction_vector.dtype, np.str_):
+            warnings.warn("The predictions for the regression problem are strings. Converting them to floats.")
+            prediction_vector = prediction_vector.astype(float)
+
+        return prediction_vector
+    except Exception as ex:
+        raise Exception("Scoring failed. {}".format(str(ex)))
+````
