@@ -663,6 +663,81 @@ def score(training_data_frame):
         raise Exception("Scoring failed. {}".format(str(ex)))
 ```
 
+##### For subscriptions based scoring url
+```python
+def get_prediction_using_scoring_response(
+    response, prediction_column):
+
+    # # assumed response json structure
+    # {
+    #     "Results": {
+    #         "output1": [
+    #             {
+    #                 "age": "28",
+    #                 "workclass": "Private",
+    #                 "education": "Masters",
+    #                 "marital-status": "Married-civ-spouse",
+    #                 "occupation": "Adm-clerical",
+    #                 "relationship": "Wife",
+    #                 "race": "White",
+    #                 "sex": "Male",
+    #                 "capital-gain": "0",
+    #                 "capital-loss": "0",
+    #                 "hours-per-week": "10",
+    #                 "native-country": "United-States",
+    #                 "Scored Labels": "10000",
+    #             }
+    #         ]
+    #     }
+    # }
+
+    results = response.json()["Results"]["output1"]
+
+    import numpy as np
+    import warnings
+    prediction_vector = np.array([value[prediction_column] for value in results])
+
+    if (np.issubdtype(prediction_vector.dtype, np.str_)) or (np.issubdtype(prediction_vector.dtype, np.object_)):
+        warnings.warn("The predictions for the regression problem are strings. Converting them to floats.")
+        prediction_vector = prediction_vector.astype(float)
+
+    return prediction_vector
+
+def score(training_data_frame):
+    azure_scoring_url = <REQUEST RESPONSE URL FROM AZURE MODEL>
+    token = <PRIMARY_KEY FROM AZURE MODEL>
+
+    # edit these if your prediction column has different name
+    prediction_column_name = "Scored Labels"
+
+    try:
+        import json
+        import requests
+
+        input_data = training_data_frame.to_json(orient="records")
+        payload = {
+            "Inputs": {
+                "input1": json.loads(input_data)
+            },
+            "GlobalParameters": {}
+        }
+
+        response = requests.post(
+            azure_scoring_url,
+            json=payload,
+            headers={
+                "Authorization": "Bearer {}".format(token)
+            })
+        if not response.ok:
+            raise Exception(str(response.content))
+
+        return get_prediction_using_scoring_response(
+            response=response,
+            prediction_column=prediction_column_name)
+    except Exception as ex:
+        raise Exception("Scoring failed. {}".format(str(ex)))
+```
+
 ### Azure ML Service
 This section provides the score function templates for model deployed in Azure ML Service. User needs to consider that online scoring endpoints of Azure ML Service will be used. **Please be aware that a cost will be incurred for scoring using this method.**
 
