@@ -4,6 +4,9 @@
 
 ## Score function templates
 
+- [Structured Tabular Data](Score-function-templates-for-IBM-Watson-OpenScale)
+- [Unstructured Text Data]()
+- [Unstructured Image Data]()
 
 ## Miscellaneous
 
