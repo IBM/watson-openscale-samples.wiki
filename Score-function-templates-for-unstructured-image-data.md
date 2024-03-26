@@ -53,6 +53,7 @@ def score(training_data_frame, schema={}):
         prediction_column_name = schema.get("prediction_column")
         probability_column_name = schema.get("probability_column")
         image_path_column = schema.get("image_path_column")
+        meta_columns = schema.get("meta_columns", [])
 
         # Validation to ensure that the required columns are present in the schema
         if label_column_name is None:
@@ -63,6 +64,32 @@ def score(training_data_frame, schema={}):
             raise ValueError("'image_path_column' must be present in schema")
         if probability_column_name is None:
             raise ValueError("'probability_column_name' must be present in schema")
+        if meta_columns and not (isinstance(meta_columns, list)):
+            raise ValueError("Meta columns are of incorrect type. Need to be of type list of strings.")
+        if meta_columns and not all(col in training_data_frame.columns for col in meta_columns):
+            raise ValueError("Meta columns are not present in the training data.")
+        
+
+        training_df = training_data_frame.copy()
+        meta_payload = {}
+        cols_to_remove = []
+        
+        # Prepare meta payload values if meta columns are available in dataframe
+        if meta_columns:
+            meta_df = training_df[meta_columns].copy()
+            meta_df = meta_df.fillna('')
+            meta_fields = meta_df.columns.tolist()
+            meta_values = meta_df[meta_fields].values.tolist()
+            cols_to_remove.extend(meta_columns)
+            meta_payload = {
+            "fields": meta_fields,
+            "values": meta_values
+            }
+
+        # Removing the meta columns from the dataframe
+        for col in cols_to_remove:
+            if col in training_df.columns:
+                del training_df[col]
         
         # Read individual images from the path for scoring the images
         import matplotlib.image as mpimg
@@ -75,7 +102,7 @@ def score(training_data_frame, schema={}):
             processed_image = resize(image, (28,28,1))
             image_vals.append(processed_image.tolist())
 
-        scoring_data = {"input_data": [{"values": image_vals}]}
+        scoring_data = {"input_data": [{"values": image_vals, "meta": meta_payload}]}
 
         from ibm_watson_machine_learning import APIClient
         wml_client = APIClient(WML_CREDENTIALS)
