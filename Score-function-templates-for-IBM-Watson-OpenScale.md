@@ -93,20 +93,18 @@ def score(training_data_frame):
         # edit these if your prediction column has different name or if the model has any meta columns
         prediction_column_name = "prediction"
         probability_column_name = "probability"
+        label_column_name = "label"
         meta_columns = ["TO_BE_EDITED"]
         
         if meta_columns and not (isinstance(meta_columns, list)):
             raise ValueError("Meta columns are of incorrect type. Need to be of type list of strings.")
 
-        if meta_columns and not all(col in training_data_frame.columns for col in meta_columns):
-            raise ValueError("Meta columns are not present in the training data.")
-
         training_df = training_data_frame.copy()
         meta_payload = {}
-        cols_to_remove = []
+        cols_to_remove = [label_column_name]
         
         # Prepare meta payload values if meta columns are available in dataframe
-        if meta_columns:
+        if meta_columns and all(col in training_data_frame.columns for col in meta_columns):
             meta_df = training_df[meta_columns].copy()
             meta_df = meta_df.fillna('')
             meta_fields = meta_df.columns.tolist()
@@ -165,20 +163,19 @@ def score(training_data_frame):
 
         # edit this if your prediction column has different name or if the model has any meta columns
         prediction_column_name = "prediction"
+        label_column_name = "label"
         meta_columns = ["TO_BE_EDITED"]
         
         if meta_columns and not (isinstance(meta_columns, list)):
             raise ValueError("Meta columns are of incorrect type. Need to be of type list of strings.")
-            
-        if meta_columns and not all(col in training_data_frame.columns for col in meta_columns):
-            raise ValueError("Meta columns are not present in the training data.")
+        
 
         training_df = training_data_frame.copy()
         meta_payload = {}
-        cols_to_remove = []
+        cols_to_remove = [label_column_name]
         
         # Prepare meta payload values if meta columns are available in dataframe
-        if meta_columns:
+        if meta_columns and all(col in training_data_frame.columns for col in meta_columns):
             meta_df = training_df[meta_columns].copy()
             meta_df = meta_df.fillna('')
             meta_fields = meta_df.columns.tolist()
@@ -199,6 +196,11 @@ def score(training_data_frame):
         values = training_df[fields].values.tolist()
 
         payload_scoring = {"input_data": [{"fields": fields, "values": values, "meta":meta_payload}]}
+
+        # Load the WML model in local object
+        from ibm_watson_machine_learning import APIClient
+        wml_client = APIClient(WML_CREDENTIALS)
+        wml_client.set.default_space(space_id)
 
         score = wml_client.deployments.score(deployment_id, payload_scoring)
         score_predictions = score.get("predictions")[0]
