@@ -314,8 +314,21 @@ def score(training_data_frame):
     prediction_column_name = "Scored Labels"
     probability_column_name = "Scored Probabilities"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
+
     try:
-        payload = get_scoring_request(training_data_frame=training_data_frame)
+        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols])
 
         import requests
         response = requests.post(
@@ -409,8 +422,20 @@ def score(training_data_frame):
     prediction_column_name = "Scored Labels"
     probability_column_name = "Scored Probabilities"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        payload = get_scoring_request(training_data_frame=training_data_frame)
+        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols])
 
         import requests
         response = requests.post(
@@ -510,8 +535,20 @@ def score(training_data_frame):
     prediction_column_name = "Scored Labels"
     probability_column_prefix = "Scored Probabilities"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        payload = get_scoring_request(training_data_frame=training_data_frame)
+        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols])
 
         import requests
         response = requests.post(
@@ -607,8 +644,20 @@ def score(training_data_frame):
     prediction_column_name = "Scored Labels"
     probability_column_prefix = "Scored Probabilities"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        payload = get_scoring_request(training_data_frame=training_data_frame)
+        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols])
 
         import requests
         response = requests.post(
@@ -640,9 +689,20 @@ def score(training_data_frame):
     # edit this if your prediction has different names
     prediction_column_name = "Scored Labels"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        input_values = training_data_frame.values.tolist()
-        feature_columns = list(training_data_frame.columns)
+        input_values = training_data_frame[feature_cols].values.tolist()
 
         # Payload
         import requests
@@ -651,7 +711,7 @@ def score(training_data_frame):
         payload = {
             "Inputs": {
                 "input1": {
-                    "ColumnNames": feature_columns,
+                    "ColumnNames": feature_cols,
                     "Values": input_values
                 }
             },
@@ -754,11 +814,23 @@ def score(training_data_frame):
     # edit these if your prediction column has different name
     prediction_column_name = "Scored Labels"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
         import json
         import requests
 
-        input_data = training_data_frame.to_json(orient="records")
+        input_data = training_data_frame[feature_cols].to_json(orient="records")
         payload = {
             "Inputs": {
                 "input1": json.loads(input_data)
@@ -795,9 +867,20 @@ def score(training_data_frame):
     prediction_column_name = "Scored Labels"
     probability_column_name = "Scored Probabilities"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        input_values = training_data_frame.values.tolist()
-        feature_cols = list(training_data_frame.columns)
+        input_values = training_data_frame[feature_cols].values.tolist()
         input_data = [{field: value  for field,value in zip(feature_cols, input_value)} for input_value in input_values]
 
         payload = {
@@ -854,9 +937,20 @@ def score(training_data_frame):
     # edit this if your prediction column has different name
     prediction_column_name = "Scored Labels"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        input_values = training_data_frame.values.tolist()
-        feature_cols = list(training_data_frame.columns)
+        input_values = training_data_frame[feature_cols].values.tolist()
         input_data = [{field: value  for field,value in zip(feature_cols, input_value)} for input_value in input_values]
 
         payload = {
@@ -922,6 +1016,18 @@ def score(training_data_frame):
     prediction_column_name = "predicted_label"
     probability_column_name = "score"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
         access_id = SAGEMAKER_CREDENTIALS.get("access_key_id")
         secret_key = SAGEMAKER_CREDENTIALS.get("secret_access_key")
@@ -931,7 +1037,7 @@ def score(training_data_frame):
         import io
         import numpy as np
         train_df_bytes = io.BytesIO()
-        np.savetxt(train_df_bytes, training_data_frame.values, delimiter=",", fmt="%g")
+        np.savetxt(train_df_bytes, training_data_frame[feature_cols].values, delimiter=",", fmt="%g")
         payload_data = train_df_bytes.getvalue().decode().rstrip()
 
         # Score the training data
@@ -986,6 +1092,18 @@ def score(training_data_frame):
     prediction_column_name = "predicted_label"
     probability_column_name = "score"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
         access_id = SAGEMAKER_CREDENTIALS.get("access_key_id")
         secret_key = SAGEMAKER_CREDENTIALS.get("secret_access_key")
@@ -995,7 +1113,7 @@ def score(training_data_frame):
         import io
         import numpy as np
         train_df_bytes = io.BytesIO()
-        np.savetxt(train_df_bytes, training_data_frame.values, delimiter=",", fmt="%g")
+        np.savetxt(train_df_bytes, training_data_frame[feature_cols].values, delimiter=",", fmt="%g")
         payload_data = train_df_bytes.getvalue().decode().rstrip()
 
         # Score the training data
@@ -1047,6 +1165,18 @@ def score(training_data_frame):
     # edit this if your prediction column has different name
     prediction_column_name = "score"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
         access_id = SAGEMAKER_CREDENTIALS.get("access_key_id")
         secret_key = SAGEMAKER_CREDENTIALS.get("secret_access_key")
@@ -1056,7 +1186,7 @@ def score(training_data_frame):
         import io
         import numpy as np
         train_df_bytes = io.BytesIO()
-        np.savetxt(train_df_bytes, training_data_frame.values, delimiter=",", fmt="%g")
+        np.savetxt(train_df_bytes, training_data_frame[feature_cols].values, delimiter=",", fmt="%g")
         payload_data = train_df_bytes.getvalue().decode().rstrip()
 
         # Score the training data
@@ -1109,9 +1239,20 @@ def score(training_data_frame):
     prediction_column_prefix = "$N-"
     probability_column_prefix = "$NP-"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        feature_columns = list(training_data_frame.columns)
-        training_data_dict = training_data_frame.to_dict(orient="records")
+        training_data_dict = training_data_frame[feature_cols].to_dict(orient="records")
         request_input_row = [{"input": [{"name": key, "value": value} for key, value in json.items()]} \
             for json in training_data_dict]
 
@@ -1203,9 +1344,20 @@ def score(training_data_frame):
     # edit this if your prediction column has different prefix
     prediction_column_prefix = "$N-"
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        feature_columns = list(training_data_frame.columns)
-        training_data_dict = training_data_frame.to_dict(orient="records")
+        training_data_dict = training_data_frame[feature_cols].to_dict(orient="records")
         request_input_row = [{"input": [{"name": key, "value": value} for key, value in json.items()]} \
             for json in training_data_dict]
 
@@ -1293,12 +1445,23 @@ def score(training_data_frame):
     prediction_column_name = <EDIT THIS>
     probability_column_name = <EDIT THIS>
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
+
     try:
-        feature_columns = list(training_data_frame.columns)
-        training_data_rows = training_data_frame[feature_columns].values.tolist()
+        training_data_rows = training_data_frame[feature_cols].values.tolist()
 
         payload_scoring = {
-            "fields": feature_columns,
+            "fields": feature_cols,
             "values": [x for x in training_data_rows]
         }
 
@@ -1353,12 +1516,22 @@ def score(training_data_frame):
     # should have the same unique class labels
     prediction_column_name = <EDIT THIS>
 
+    cols_to_remove = []
+    # edit these if your training dataframe contains label column
+    label_column = "TO_BE_EDITED"
+    cols_to_remove.append(label_column)
+
+    # edit these if your training dataframe contains meta columns
+    meta_columns = ["TO_BE_EDITED"]
+    cols_to_remove.extend(meta_columns)
+
+    # Removing the meta columns/label column from the feature_columns
+    feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
     try:
-        feature_columns = list(training_data_frame.columns)
-        training_data_rows = training_data_frame[feature_columns].values.tolist()
+        training_data_rows = training_data_frame[feature_cols].values.tolist()
 
         payload_scoring = {
-            "fields": feature_columns,
+            "fields": feature_cols,
             "values": [x for x in training_data_rows]
         }
 
