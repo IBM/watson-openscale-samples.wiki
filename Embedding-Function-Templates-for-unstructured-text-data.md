@@ -1,4 +1,4 @@
-## Embedding Function Templates for text models
+## Embedding Function Templates for unstructured text data
 
 IBM watsonx.governance users need to pass these custom embedding functions as an input while generating embeddings for a subscription via the notebook. This page has some templates of score functions that can be used for reference.
 
