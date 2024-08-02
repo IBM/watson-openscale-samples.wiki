@@ -8,6 +8,10 @@
 - [Unstructured Text Data](Score-function-templates-for-unstructured-text-data)
 - [Unstructured Image Data](Score-function-templates-for-unstructured-image-data)
 
+## Embedding function templates
+
+- [Unstructured Text Data](Embedding-Function-Templates-for-unstructured-text-data)
+
 ## Miscellaneous
 
 * [Feature importance snippets](Feature-Importance-Snippets)
