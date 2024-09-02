@@ -26,7 +26,7 @@ The parameters mentioned below are required based on the evaluator type and its 
 | Parameter | Description |
 |:-|:-|
 | `evaluator_type` | The evaluator type. Supported values `watsonx.ai` or `custom`. |
-| `model_id` [Optional]| The id of the model to be used as judge. Required when the evaluator_type is `watsonx.ai`. |
+| `model_id` [Optional]| The id of the model to be used as judge. Required when the evaluator_type is `watsonx.ai`. The models which can be used from watsonx.ai are FLAN_T5_XXL, FLAN_UL2, FLAN_T5_XL, MIXTRAL_8X7B_INSTRUCT_V01. |
 | `project_id` [Optional]| The project id where the user has access to invoke scoring against the above specified model. Required when the evaluator_type is `watsonx.ai` and location of it is remote CPD or Cloud. Only one of project or space id is needed.|
 | `space_id` [Optional]| The space id where the user has access to invoke scoring against the above specified model. Required when the evaluator_type is `watsonx.ai` and location of it is remote CPD or Cloud. Only one of project or space id is needed.|
 
