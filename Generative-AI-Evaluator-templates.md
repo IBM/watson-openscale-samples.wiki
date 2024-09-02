@@ -18,28 +18,30 @@ Below is the sample code to create various generative ai evaluators in CPD
 | `description` | Description for the evaluator. |
 | `type` | The type of integrated system. Provide `generative_ai_evaluator`. |
 | `parameters` | The evaluator configuration details like `evaluator_type`, `space_id`, `project_id` and `model_id`. |
-| `credentials` | User credentials |
-| `connection` [Optional]| Used to configure the scoring endpoint when the evaluator is of type `custom`. |
+| `credentials` | The user credentials |
+| `connection` [Optional]| The scoring endpoint details when the evaluator is of type `custom`. |
 
-##### `Parameters` parameters
+#### The evaluator configuration parameters
+The parameters mentioned below are required based on the evaluator type and its location.
 | Parameter | Description |
 |:-|:-|
-| `evaluator_type` | `watsonx.ai` or `custom`. |
-| `model_id` [Optional]| To specify which model should be used for evaluation. Only required for WML evaluators. |
-| `project_id` [Optional]| Specify the project ID. Only required for WML evaluators in remote location. |
-| `space_id` [Required as per configuration]| Specify the space ID. Only required for WML evaluators in remote location. |
+| `evaluator_type` | The evaluator type. Supported values `watsonx.ai` or `custom`. |
+| `model_id` [Optional]| The id of the model to be used as judge. Required when the evaluator_type is `watsonx.ai`. |
+| `project_id` [Optional]| The project id where the user has access to invoke scoring against the above specified model. Required when the evaluator_type is `watsonx.ai` and location of it is remote CPD or Cloud. Only one of project or space id is needed.|
+| `space_id` [Optional]| The space id where the user has access to invoke scoring against the above specified model. Required when the evaluator_type is `watsonx.ai` and location of it is remote CPD or Cloud. Only one of project or space id is needed.|
 
-##### `Credentials` parameters
+#### `Credentials` parameters
+The parameters mentioned below are required based on the evaluator type and its location.
 | Parameter | Description |
 |:-|:-|
-| `wml_location` [Required as per configuration]| Specify where the WML location is. Supported values are `cloud`, `cloud_remote`, `cpd_local` and `cpd_remote`. |
-| `username` [Required as per configuration]| Specify the username for accessing evaluators in CPD. Not required for WML evaluators in local CPD. |
-| `uid` [Required as per configuration]| Specify the user ID for accessing WML evaluators in local CPD. |
-| `apikey` [Required as per configuration]| An API key to access the evaluator. Not required for WML evaluator in local CPD. Remaining all should have a valid API key. |
-| `url` [Required as per configuration]| Scoring URL of WML evaluators (host URL). |
-| `auth_provider` [Required as per configuration]| Specify the authentication provider. Required only for custom evaluators. Supported values are `cloud` or `cpd`. |
-| `auth_url` [Required as per configuration]| If evaluators are deployed on cloud and its a non production environment need to provide the authentication URL. Also incase of custom evaluators on CPD should provide authentication URL. |
-| `auth_type` [Required as per configuration]| Type of authentication. Required only for custom evaluators. Supported value is `api_key`. |
+| `wml_location` [Optional]| The location of watsonx.ai. Required when the evaluator type is `watsonx.ai`.Supported values are `cpd_local`, `cpd_remote`, `cloud_remote`. |
+| `username` [Optional]| Specify the username for accessing evaluators in CPD. Not required for WML evaluators in local CPD. |
+| `uid` [Optional]| The uid of the user. Required when the wml_location is `cpd_local` |
+| `apikey` [Optional]| The user API key. Not required when the wml_location is `cpd_local`. |
+| `url` [Optional]| The watsonx.ai host url. Required when the wml_location is `cpd_remote` or `cloud_remote`. |
+| `auth_provider` [Optional]| The type of authentication provider. Required only for custom evaluators. Supported values are `cloud` or `cpd`. |
+| `auth_url` [Optional]| The authentication url. Required when incase of custom evaluators on CPD. |
+| `auth_type` [Optional]| The type of authentication mechanism. Required only for custom evaluators. Supported value is `api_key`. |
 
 #### IBM watsonx.ai in local CPD
 
