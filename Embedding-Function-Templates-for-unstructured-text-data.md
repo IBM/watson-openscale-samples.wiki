@@ -53,14 +53,12 @@ def embeddings_fn(inputs):
 1. The example below uses `sentence-transformers/all-minilm-l12-v2` to generate embeddings. Please check the list of [supported embedding models](https://www.sbert.net/docs/sentence_transformer/pretrained_models.html#original-models).
 
 ```python
-def embeddings_fn(inputs):
-    from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer
 
-    # 1. Load a pretrained Sentence Transformer model
-    model = SentenceTransformer("all-MiniLM-L12-v2")
+# 1. Load a pretrained Sentence Transformer model
+model = SentenceTransformer("all-MiniLM-L12-v2")
 
-    # 2. Calculate embeddings by calling model.encode()
-    embeddings = model.encode(inputs)
-    return embeddings
+ # 2. Calculate embeddings by calling model.encode()
+embeddings_fn = model.encode
 ```
 
