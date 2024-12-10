@@ -351,18 +351,26 @@ def score(training_data_frame):
 ##### For subscriptions based scoring url
 
 ```python
-def get_scoring_request(training_data_frame):
+def get_scoring_request(training_data_frame,swagger_url=None):
+    import requests
     input_data = training_data_frame.to_json(orient="records")
+
+    # fetch the scoring key from the swagger json content
+    scoring_key="input1"
+    if swagger_url:
+        response_object = requests.get(swagger_url)
+        swagger_json= response_object.json()
+        scoring_payload=swagger_json["definitions"]["ExecutionRequest"]["example"]
+        scoring_key=list(scoring_payload["Inputs"].keys())[0]
 
     # Payload
     import json
     payload = {
         "Inputs": {
-            "input1": json.loads(input_data)
+            scoring_key: json.loads(input_data)
         },
         "GlobalParameters": {}
     }
-
     return payload
 
 def get_prediction_probability_using_scoring_response(
@@ -371,7 +379,7 @@ def get_prediction_probability_using_scoring_response(
     # # assumed response json structure
     # {
     #     "Results": {
-    #         "output1": [
+    #       "output1" or "WebServiceOutput0": [
     #             {
     #                 "age": "28",
     #                 "workclass": "Private",
@@ -392,7 +400,8 @@ def get_prediction_probability_using_scoring_response(
     #     }
     # }
 
-    results = response.json()["Results"]["output1"]
+    response_key=list(response.json()["Results"].keys())[0]
+    results = response.json()["Results"][response_key]
 
     # Get Score label from first entry
     first_entry = results[0]
@@ -415,8 +424,9 @@ def get_prediction_probability_using_scoring_response(
     return probability_array, predicted_vector
 
 def score(training_data_frame):
-    azure_scoring_url = <REQUEST RESPONSE URL FROM AZURE MODEL>
-    token = <PRIMARY_KEY FROM AZURE MODEL>
+    azure_scoring_url = "<REQUEST RESPONSE URL FROM AZURE MODEL>"
+    token = "<PRIMARY_KEY FROM AZURE MODEL>"
+    swagger_url="<EDIT THIS>"
 
     # edit these if your prediction and probability column have different names
     prediction_column_name = "Scored Labels"
@@ -435,7 +445,7 @@ def score(training_data_frame):
     feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
 
     try:
-        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols])
+        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols],swagger_url=swagger_url)
 
         import requests
         response = requests.post(
@@ -452,7 +462,7 @@ def score(training_data_frame):
             prediction_column=prediction_column_name,
             probability_column=probability_column_name)
     except Exception as ex:
-        raise Exception("Scoring failed. {}".format(str(ex)))
+        raise Exception("Scoring failed. {}".format(str(ex))) 
 ```
 
 #### Multi-class Classification Problems
@@ -571,14 +581,24 @@ def score(training_data_frame):
 ##### For subscriptions based scoring url
 
 ```python
-def get_scoring_request(training_data_frame):
+def get_scoring_request(training_data_frame,swagger_url=None):
+    import requests
+
     input_data = training_data_frame.to_json(orient="records")
+
+    # fetch the scoring key from the swagger json content
+    scoring_key="input1"
+    if swagger_url:
+        response_object = requests.get(swagger_url)
+        swagger_json= response_object.json()
+        scoring_payload=swagger_json["definitions"]["ExecutionRequest"]["example"]
+        scoring_key=list(scoring_payload["Inputs"].keys())[0]
 
     # Payload
     import json
     payload = {
         "Inputs": {
-            "input1": json.loads(input_data)
+            scoring_key: json.loads(input_data)
         },
         "GlobalParameters": {}
     }
@@ -591,7 +611,7 @@ def get_prediction_probability_using_scoring_response(
     # # assumed response json structure
     # {
     #     "Results": {
-    #         "output1": [
+    #         "output1" or "WebServiceOutput0": [
     #             {
     #                 "age": "28",
     #                 "workclass": "Private",
@@ -613,7 +633,8 @@ def get_prediction_probability_using_scoring_response(
     #     }
     # }
 
-    results = response.json()["Results"]["output1"]
+    response_key=list(response.json()["Results"].keys())[0]
+    results = response.json()["Results"][response_key]
 
     # Compute for all values
     score_label_list = []
@@ -637,8 +658,9 @@ def get_prediction_probability_using_scoring_response(
     return probability_array, predicted_vector
 
 def score(training_data_frame):
-    azure_scoring_url = <REQUEST RESPONSE URL FROM AZURE MODEL>
-    token = <PRIMARY_KEY FROM AZURE MODEL>
+    azure_scoring_url = "<REQUEST RESPONSE URL FROM AZURE MODEL>"
+    token = "<PRIMARY_KEY FROM AZURE MODEL>"
+    swagger_url="<EDIT THIS>"
 
     # edit these if your prediction and probability column have different names/prefixes
     prediction_column_name = "Scored Labels"
@@ -657,7 +679,7 @@ def score(training_data_frame):
     feature_cols = [col for col in training_data_frame.columns if col not in cols_to_remove]
 
     try:
-        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols])
+        payload = get_scoring_request(training_data_frame=training_data_frame[feature_cols],swagger_url=swagger_url)
 
         import requests
         response = requests.post(
@@ -775,7 +797,7 @@ def get_prediction_using_scoring_response(
     # # assumed response json structure
     # {
     #     "Results": {
-    #         "output1": [
+    #       "output1" or "WebServiceOutput0": [
     #             {
     #                 "age": "28",
     #                 "workclass": "Private",
@@ -795,7 +817,8 @@ def get_prediction_using_scoring_response(
     #     }
     # }
 
-    results = response.json()["Results"]["output1"]
+    response_key=list(response.json()["Results"].keys())[0]
+    results = response.json()["Results"][response_key]
 
     import numpy as np
     import warnings
@@ -808,8 +831,9 @@ def get_prediction_using_scoring_response(
     return prediction_vector
 
 def score(training_data_frame):
-    azure_scoring_url = <REQUEST RESPONSE URL FROM AZURE MODEL>
-    token = <PRIMARY_KEY FROM AZURE MODEL>
+    azure_scoring_url = "<REQUEST RESPONSE URL FROM AZURE MODEL>"
+    token = "<PRIMARY_KEY FROM AZURE MODEL>"
+    swagger_url="<EDIT THIS>"
 
     # edit these if your prediction column has different name
     prediction_column_name = "Scored Labels"
@@ -831,9 +855,20 @@ def score(training_data_frame):
         import requests
 
         input_data = training_data_frame[feature_cols].to_json(orient="records")
+
+        # fetch the scoring key from the swagger json content
+        scoring_key="input1"
+        if swagger_url:
+            response_object = requests.get(swagger_url)
+            swagger_json= response_object.json()
+            scoring_payload=swagger_json["definitions"]["ExecutionRequest"]["example"]
+            scoring_key=list(scoring_payload["Inputs"].keys())[0]
+
+        # Payload
+        import json
         payload = {
             "Inputs": {
-                "input1": json.loads(input_data)
+                scoring_key: json.loads(input_data)
             },
             "GlobalParameters": {}
         }
