@@ -72,7 +72,7 @@ gen_ai_evaluator = gov_client.integrated_systems.add(
 )
 ```
 
-## For IBM watsonx.governance in CPD 5.0.3 or WXG 2.0.3 and above
+## For IBM watsonx.governance in OnPrem CPD 5.0.3 or WXG 2.0.3 and above
 
 Below is the sample code to create various generative ai evaluators in CPD
 
