@@ -1,6 +1,77 @@
 
 IBM watsonx.governance users are required to create a generative ai evaluator integrated system and provide the evaluator details for computing Answer Quality and Retrieval Quality metrics using LLM as judge for RAG task. This page provides the sample templates for creating the generative ai evaluator integrated systems.
 
+### For IBM watsonx.governance in cloud
+
+Below is the sample code to create various generative ai evaluators in IBM cloud
+
+#### Supported evaluator types
+- IBM watsonx.ai in cloud
+- Custom endpoint in cloud
+
+#### IBM watsonx.ai in cloud
+
+```python
+from ibm_watson_openscale import APIClient
+from ibm_watson_machine_learning.foundation_models.utils.enums import ModelTypes
+from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
+
+CLOUD_API_KEY = "<YOUR_APIKEY>"
+SERVICE_URL = "https://aiopenscale.cloud.ibm.com"
+IAM_URL="https://iam.cloud.ibm.com"
+
+authenticator = IAMAuthenticator(apikey=CLOUD_API_KEY, url=IAM_URL)
+gov_client = APIClient(authenticator=authenticator, service_url=SERVICE_URL)
+
+gen_ai_evaluator = gov_client.integrated_systems.add(
+    name="<YOUR METRIC EVALUATOR NAME>",
+    description="<YOUR METRIC EVALUATOR DESC>",
+    type="generative_ai_evaluator",
+    parameters={
+        "evaluator_type": "watsonx.ai",
+        "model_id": ModelTypes.FLAN_UL2,
+    },
+    credentials={
+        "wml_location": "cloud",
+        "apikey": CLOUD_API_KEY,
+        "url": "https://us-south.ml.cloud.ibm.com",
+        "auth_url": IAM_URL
+    }
+)
+```
+
+#### Custom endpoint in cloud
+
+```python
+from ibm_watson_openscale import APIClient
+from ibm_watson_machine_learning.foundation_models.utils.enums import ModelTypes
+from ibm_cloud_sdk_core.authenticators import IAMAuthenticator
+
+CLOUD_API_KEY = "<YOUR_APIKEY>"
+SERVICE_URL = "https://aiopenscale.cloud.ibm.com"
+IAM_URL="https://iam.cloud.ibm.com"
+
+authenticator = IAMAuthenticator(apikey=CLOUD_API_KEY, url=IAM_URL)
+gov_client = APIClient(authenticator=authenticator, service_url=SERVICE_URL)
+gen_ai_evaluator = gov_client.integrated_systems.add(
+    name="<YOUR METRIC EVALUATOR NAME>",
+    description="<YOUR METRIC EVALUATOR DESC>",
+    type="generative_ai_evaluator",
+    parameters={
+        "evaluator_type": "custom",
+    },
+    credentials={
+        "apikey": CLOUD_API_KEY,
+        "auth_provider": "cloud",
+        "auth_url": IAM_URL,
+        "auth_type": "api_key"
+    },
+    connection={
+        "endpoint": "<https://scoring_url>"
+    }
+)
+```
+
 ## For IBM watsonx.governance in CPD 5.0.3 or WXG 2.0.3 and above
 
 Below is the sample code to create various generative ai evaluators in CPD
@@ -120,7 +191,6 @@ gen_ai_evaluator = gov_client.integrated_systems.add(
     }
 )
 ```
-
 #### IBM watsonx.ai in Cloud
 
 ```python
