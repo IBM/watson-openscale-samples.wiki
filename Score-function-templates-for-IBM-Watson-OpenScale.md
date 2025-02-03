@@ -43,7 +43,7 @@ def score(training_data_frame):
         feature_columns = list(training_data_frame.columns)
         
         # Load the WML model in local object
-        from ibm_watson_machine_learning import APIClient
+        from ibm_watsonx_ai import APIClient
         wml_client = APIClient(WML_CREDENTIALS)
         wml_client.set.default_space(space_id)
         model = wml_client.repository.load(model_id)
@@ -73,7 +73,7 @@ def score(training_data_frame):
 ```
  
 ### Online Scoring
-- Please install python library *ibm_watson_machine_learning* using `pip install ibm-watson-machine-learning`. The snippets make use of the above python client to score against  the online endpoint of a WML model. **Please be aware that a cost will be incurred for scoring using this method.**
+- Please install python library *ibm_watsonx_ai* using `pip install ibm_watsonx_ai`. The snippets make use of the above python client to score against  the online endpoint of a WML model. **Please be aware that a cost will be incurred for scoring using this method.**
 
 #### Classification Problems
 
@@ -127,7 +127,7 @@ def score(training_data_frame):
         payload_scoring = {"input_data": [{"fields": fields, "values": values, "meta":meta_payload}]}
 
         # Load the WML model in local object
-        from ibm_watson_machine_learning import APIClient
+        from ibm_watsonx_ai import APIClient
         wml_client = APIClient(WML_CREDENTIALS)
         wml_client.set.default_space(space_id)
 
@@ -198,7 +198,7 @@ def score(training_data_frame):
         payload_scoring = {"input_data": [{"fields": fields, "values": values, "meta":meta_payload}]}
 
         # Load the WML model in local object
-        from ibm_watson_machine_learning import APIClient
+        from ibm_watsonx_ai import APIClient
         wml_client = APIClient(WML_CREDENTIALS)
         wml_client.set.default_space(space_id)
 
